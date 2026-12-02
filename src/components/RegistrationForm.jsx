@@ -1,10 +1,10 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { useRouter } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import 'intl-tel-input/styles'
 import Icon from './Icon'
-import { FORM_ENDPOINT, OFFER_NAME } from '../data/content'
+import { FORM_ENDPOINT, OFFER_NAME, SITE_URL } from '../data/content'
 
 const STATUS = { idle: 'idle', loading: 'loading', success: 'success', error: 'error' }
 
@@ -21,6 +21,7 @@ const initialFields = { firstName: '', lastName: '', email: '', consent: true }
  */
 export default function RegistrationForm({ idPrefix = 'reg', title, subtitle }) {
   const router = useRouter()
+  const pathname = usePathname()
   const [fields, setFields] = useState(initialFields)
   const [status, setStatus] = useState(STATUS.idle)
   const [phoneError, setPhoneError] = useState('')
@@ -136,6 +137,9 @@ export default function RegistrationForm({ idPrefix = 'reg', title, subtitle }) 
           email: fields.email,
           phone,
           offerName: OFFER_NAME,
+          // The page the lead submitted from - home on the homepage,
+          // /contact-us on the contact page, and so on.
+          offerWebsite: `${SITE_URL}${pathname}`,
         }),
       })
       if (!res.ok) throw new Error(`Request failed (${res.status})`)
